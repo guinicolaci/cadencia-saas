@@ -16,25 +16,25 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
   color-scheme: light;
-  --background: #fafafa;
-  --foreground: #09090b;
+  --background: #faf9f6;
+  --foreground: #141413;
   --card: #ffffff;
-  --card-foreground: #09090b;
-  --primary: #09090b;
-  --primary-foreground: #fafafa;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #09090b;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: #09090b;
+  --card-foreground: #141413;
+  --primary: #141413;
+  --primary-foreground: #faf9f6;
+  --secondary: #f2f1ec;
+  --secondary-foreground: #1c1c1a;
+  --muted: #f4f3ee;
+  --muted-foreground: #6b6a65;
+  --accent: #efeee9;
+  --accent-foreground: #141413;
+  --border: #e6e4dc;
+  --input: #dcd9cf;
+  --ring: #0f766e;
 }

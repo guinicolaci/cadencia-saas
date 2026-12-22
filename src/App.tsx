@@ -1,18 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  AlertTriangle,
-  ArrowUpRight,
-  Building2,
   Check,
   CreditCard,
-  DollarSign,
   Plus,
   RefreshCw,
   RotateCcw,
   Search,
-  Settings2,
-  TrendingUp,
-  Users,
 } from "lucide-react";
 import {
   Badge,
@@ -216,18 +209,27 @@ export default function App() {
       <header className="sticky top-0 z-30 border-b border-border bg-card/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1220px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="grid size-8 place-items-center rounded-lg bg-zinc-950 text-white">
-              <TrendingUp className="size-4 text-emerald-400" />
-            </div>
+            <svg
+              viewBox="0 0 28 28"
+              className="size-7 shrink-0"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="28" height="28" rx="7" fill="#141413" />
+              <path
+                d="M7 18.5L12 13.5L15.8 16.2L21 9.5"
+                stroke="#FAF9F6"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-[15px] font-semibold tracking-[-0.02em]">
-                  Cadência
-                </h1>
-                <Badge variant="emerald">Billing v2</Badge>
-              </div>
+              <h1 className="text-[15px] font-semibold tracking-[-0.02em] text-foreground">
+                Cadência
+              </h1>
               <p className="hidden text-[12px] text-muted-foreground sm:block">
-                Receita recorrente, faturas e gestão de assinaturas B2B.
+                Faturamento recorrente e gestão de assinaturas B2B
               </p>
             </div>
           </div>
@@ -333,71 +335,53 @@ export default function App() {
           </div>
         )}
 
-        {/* Top KPI Cards */}
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Card>
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between text-[12.5px] text-muted-foreground">
-                <span>MRR Ativo</span>
-                <DollarSign className="size-4 text-emerald-600" />
-              </div>
-              <p className="mt-2 font-mono text-[26px] font-semibold tracking-[-0.02em] tabular-nums">
-                {formatBRL(metrics.activeMrr)}
-              </p>
-              <div className="mt-1.5 flex items-center gap-1.5 text-[12px]">
-                <Badge variant="emerald">+8,4% m/m</Badge>
-                <span className="text-muted-foreground">
-                  {metrics.activeCount} clientes ativos
-                </span>
-              </div>
-            </CardContent>
-          </Card>
+        {/* Unified Financial Metric Strip */}
+        <section className="grid grid-cols-1 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+          <div className="p-5">
+            <p className="text-[12px] font-medium text-muted-foreground">MRR Ativo</p>
+            <p className="mt-2 font-mono text-[26px] font-semibold tracking-[-0.03em] tabular-nums text-foreground">
+              {formatBRL(metrics.activeMrr)}
+            </p>
+            <p className="mt-1.5 text-[12px] text-muted-foreground">
+              <span className="font-mono font-medium text-teal-700">+8,4%</span> ·{" "}
+              {metrics.activeCount} clientes ativos
+            </p>
+          </div>
 
-          <Card>
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between text-[12.5px] text-muted-foreground">
-                <span>ARR Anualizado</span>
-                <ArrowUpRight className="size-4 text-zinc-500" />
-              </div>
-              <p className="mt-2 font-mono text-[26px] font-semibold tracking-[-0.02em] tabular-nums">
-                {formatBRL(metrics.arr)}
-              </p>
-              <p className="mt-1.5 text-[12px] text-muted-foreground">
-                NRR estimado: <strong className="font-mono text-foreground">112%</strong>
-              </p>
-            </CardContent>
-          </Card>
+          <div className="p-5">
+            <p className="text-[12px] font-medium text-muted-foreground">ARR Anualizado</p>
+            <p className="mt-2 font-mono text-[26px] font-semibold tracking-[-0.03em] tabular-nums text-foreground">
+              {formatBRL(metrics.arr)}
+            </p>
+            <p className="mt-1.5 text-[12px] text-muted-foreground">
+              NRR estimado <span className="font-mono font-medium text-foreground">112%</span>
+            </p>
+          </div>
 
-          <Card>
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between text-[12.5px] text-muted-foreground">
-                <span>Ticket Médio (ARPU)</span>
-                <Users className="size-4 text-zinc-500" />
-              </div>
-              <p className="mt-2 font-mono text-[26px] font-semibold tracking-[-0.02em] tabular-nums">
-                {formatBRL(metrics.arpu)}
-              </p>
-              <p className="mt-1.5 text-[12px] text-muted-foreground">
-                {metrics.trialCount} em trial · conversão 42%
-              </p>
-            </CardContent>
-          </Card>
+          <div className="p-5">
+            <p className="text-[12px] font-medium text-muted-foreground">Ticket Médio (ARPU)</p>
+            <p className="mt-2 font-mono text-[26px] font-semibold tracking-[-0.03em] tabular-nums text-foreground">
+              {formatBRL(metrics.arpu)}
+            </p>
+            <p className="mt-1.5 text-[12px] text-muted-foreground">
+              {metrics.trialCount} em trial · 42% conversão
+            </p>
+          </div>
 
-          <Card className={metrics.atRiskMrr > 0 ? "border-amber-200 bg-amber-50/30" : ""}>
-            <CardContent className="p-5">
-              <div className="flex items-center justify-between text-[12.5px] text-muted-foreground">
-                <span>Receita em Risco</span>
-                <AlertTriangle className="size-4 text-amber-600" />
-              </div>
-              <p className="mt-2 font-mono text-[26px] font-semibold tracking-[-0.02em] tabular-nums text-amber-800">
-                {formatBRL(metrics.atRiskMrr)}
-              </p>
-              <p className="mt-1.5 text-[12px] text-muted-foreground">
-                {metrics.pastDueCount}{" "}
-                {metrics.pastDueCount === 1 ? "fatura pendente" : "faturas pendentes"}
-              </p>
-            </CardContent>
-          </Card>
+          <div className="p-5">
+            <p className="text-[12px] font-medium text-muted-foreground">Receita em Risco</p>
+            <p
+              className={`mt-2 font-mono text-[26px] font-semibold tracking-[-0.03em] tabular-nums ${
+                metrics.atRiskMrr > 0 ? "text-amber-700" : "text-foreground"
+              }`}
+            >
+              {formatBRL(metrics.atRiskMrr)}
+            </p>
+            <p className="mt-1.5 text-[12px] text-muted-foreground">
+              {metrics.pastDueCount}{" "}
+              {metrics.pastDueCount === 1 ? "fatura pendente" : "faturas pendentes"}
+            </p>
+          </div>
         </section>
 
         {/* Main Workspace Tabs */}
@@ -424,35 +408,54 @@ export default function App() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid h-[196px] grid-cols-6 items-end gap-3 pt-4">
-                    {revenueSeries.map((pt, idx) => {
-                      const heightPct = Math.max(
-                        12,
-                        Math.round((pt.value / maxRev) * 100)
-                      );
-                      const isCurrent = idx === revenueSeries.length - 1;
-                      return (
+                  <div className="relative pt-4">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-7 top-4 flex flex-col justify-between"
+                    >
+                      {[0, 1, 2, 3].map((line) => (
                         <div
-                          key={pt.month}
-                          className="flex h-full flex-col items-center justify-end gap-2"
-                        >
-                          <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
-                            {(pt.value / 1000).toFixed(1).replace(".", ",")}k
-                          </span>
-                          <div className="flex h-[132px] w-full items-end rounded-lg bg-secondary/70 p-1">
-                            <div
-                              className={`w-full rounded-md transition-all duration-300 ${
-                                isCurrent ? "bg-emerald-600" : "bg-zinc-900"
+                          key={line}
+                          className="border-t border-dashed border-border/80"
+                        />
+                      ))}
+                    </div>
+                    <div className="relative grid h-[196px] grid-cols-6 items-end gap-3">
+                      {revenueSeries.map((pt, idx) => {
+                        const heightPct = Math.max(
+                          14,
+                          Math.round((pt.value / maxRev) * 100)
+                        );
+                        const isCurrent = idx === revenueSeries.length - 1;
+                        return (
+                          <div
+                            key={pt.month}
+                            className="flex h-full flex-col items-center justify-end gap-2"
+                          >
+                            <span
+                              className={`font-mono text-[11px] tabular-nums ${
+                                isCurrent
+                                  ? "font-semibold text-teal-800"
+                                  : "text-muted-foreground"
                               }`}
-                              style={{ height: `${heightPct}%` }}
-                            />
+                            >
+                              {(pt.value / 1000).toFixed(1).replace(".", ",")}k
+                            </span>
+                            <div className="flex h-[136px] w-full items-end justify-center">
+                              <div
+                                className={`w-8 rounded-t-[4px] transition-all duration-300 sm:w-10 ${
+                                  isCurrent ? "bg-teal-700" : "bg-[#1C1C1A]"
+                                }`}
+                                style={{ height: `${heightPct}%` }}
+                              />
+                            </div>
+                            <span className="font-mono text-[11px] text-muted-foreground">
+                              {pt.month}
+                            </span>
                           </div>
-                          <span className="font-mono text-[11px] font-medium text-foreground">
-                            {pt.month}
-                          </span>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -485,7 +488,7 @@ export default function App() {
                               {formatBRL(planRev)} ({share}%)
                             </span>
                           </div>
-                          <Progress value={share} />
+                          <Progress value={share} className="h-1.5" />
                         </div>
                       );
                     }
@@ -552,31 +555,31 @@ export default function App() {
                     {filteredSubs.map((sub) => (
                       <tr key={sub.id} className="transition-colors hover:bg-muted/40">
                         <td className="px-5 py-3">
-                          <div className="flex items-center gap-2.5">
-                            <span className="grid size-7 shrink-0 place-items-center rounded-md border border-border bg-secondary text-zinc-700">
-                              <Building2 className="size-3.5" />
-                            </span>
-                            <div className="min-w-0">
-                              <p className="truncate font-medium text-foreground">
-                                {sub.company}
-                              </p>
-                              <p className="truncate font-mono text-[11px] text-muted-foreground">
-                                {sub.id} · {sub.seats} assentos
-                              </p>
-                            </div>
+                          <div className="min-w-0">
+                            <p className="truncate font-medium text-foreground">
+                              {sub.company}
+                            </p>
+                            <p className="truncate font-mono text-[11px] text-muted-foreground">
+                              {sub.id} · {sub.seats} assentos
+                            </p>
                           </div>
                         </td>
-                        <td className="whitespace-nowrap px-4 py-3">
-                          <Badge variant="outline">{PLANS[sub.plan].name}</Badge>
+                        <td className="whitespace-nowrap px-4 py-3 text-[13px] text-foreground">
+                          {PLANS[sub.plan].name}
                         </td>
                         <td className="whitespace-nowrap px-4 py-3">
-                          <Badge variant={STATUS_INFO[sub.status].variant}>
+                          <span
+                            className={`inline-flex items-center gap-1.5 text-[12.5px] font-medium ${STATUS_INFO[sub.status].textClass}`}
+                          >
+                            <span
+                              className={`size-1.5 rounded-full ${STATUS_INFO[sub.status].dotClass}`}
+                            />
                             {STATUS_INFO[sub.status].label}
-                          </Badge>
+                          </span>
                         </td>
                         <td className="whitespace-nowrap px-4 py-3 text-[12.5px] text-muted-foreground">
                           <span className="inline-flex items-center gap-1.5">
-                            <CreditCard className="size-3.5 text-zinc-400" />
+                            <CreditCard className="size-3.5 text-muted-foreground/70" />
                             {sub.paymentMethod}
                           </span>
                         </td>
@@ -587,14 +590,13 @@ export default function App() {
                           {sub.mrr > 0 ? formatBRL(sub.mrr) : "—"}
                         </td>
                         <td className="whitespace-nowrap px-5 py-3 text-right">
-                          <Button
-                            size="sm"
-                            variant="outline"
+                          <button
+                            type="button"
                             onClick={() => setManagingId(sub.id)}
+                            className="cursor-pointer text-[12.5px] font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
                           >
-                            <Settings2 className="size-3.5" />
-                            <span>Gerenciar</span>
-                          </Button>
+                            Gerenciar
+                          </button>
                         </td>
                       </tr>
                     ))}

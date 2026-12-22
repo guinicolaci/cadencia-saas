@@ -60,12 +60,37 @@ export const PLANS: Record<PlanKey, PlanDefinition> = {
 
 export const STATUS_INFO: Record<
   SubStatus,
-  { label: string; variant: "emerald" | "blue" | "amber" | "rose" }
+  {
+    label: string;
+    variant: "emerald" | "blue" | "amber" | "rose";
+    dotClass: string;
+    textClass: string;
+  }
 > = {
-  active: { label: "Ativa", variant: "emerald" },
-  trial: { label: "Trial 14d", variant: "blue" },
-  past_due: { label: "Inadimplente", variant: "amber" },
-  canceled: { label: "Cancelada", variant: "rose" },
+  active: {
+    label: "Ativa",
+    variant: "emerald",
+    dotClass: "bg-teal-700",
+    textClass: "text-foreground",
+  },
+  trial: {
+    label: "Trial 14d",
+    variant: "blue",
+    dotClass: "bg-sky-600",
+    textClass: "text-muted-foreground",
+  },
+  past_due: {
+    label: "Inadimplente",
+    variant: "amber",
+    dotClass: "bg-amber-600",
+    textClass: "text-amber-800",
+  },
+  canceled: {
+    label: "Cancelada",
+    variant: "rose",
+    dotClass: "bg-zinc-400",
+    textClass: "text-muted-foreground",
+  },
 };
 
 export const INITIAL_SUBSCRIPTIONS: SubscriptionItem[] = [
